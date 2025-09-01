@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference ticket Generator</title>
+    <link rel="icon" type="image/x-icon" href="icon/favicon-32x32.png">
+    <style>
+      /* Your existing CSS here */
+      @font-face {
+        font-family: 'Extrabold';
+        src: url('font/Inconsolata-ExtraBold.ttf') format('truetype');
+        font-weight: 400;
+        font-style: normal;
+      }
+      
+      @font-face {
+        font-family: 'bold';
+        src: url('font/Inconsolata-Bold.ttf') format('truetype');
+        font-weight: 500;
+        font-style: normal;
+      }
+      
+      @font-face {
+        font-family: 'medium';
+        src: url('font/Inconsolata-Medium.ttf') format('truetype');
+        font-weight: 700;
+        font-style: normal;
+      }
+      
+      @font-face {
+        font-family: 'regular';
+        src: url('font/Inconsolata-Regular.ttf') format('truetype');
+        font-weight: 800;
+        font-style: normal;
+      }
+      
+      body {
+        position: relative;
+        margin: 0;
+        height: 100vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+        background-image: 
+          url("image/pattern-squiggly-line-bottom-desktop.svg"),
+          url("image/pattern-circle.svg"),
+          url("image/pattern-squiggly-line-top.svg"),
+          url("image/pattern-lines.svg"),
+          url("image/background-desktop.png");
+        background-size: 750px, 150px, 500px, auto, cover;
+        background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+        background-position: -100px calc(100% + 450px), 70% center, right 1px top 50px, top left, center;
+      }
+      
+      .header {
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 35px;
+        color: white;
+        font-family: sans-serif;
+        font-size: 24px;
+        z-index: 1000;
+      }
+      
+      .icon {
+        width: 130px;
+        height: auto;
+        margin-right: 10px;
+        align-items: center;
+      }
+      
+      .container {
+        margin-top: 0.5px;
+        text-align: center;
+        color: white;
+        padding: 20px 50px;
+        font-family: 'regular';
+        padding-top: 0.2px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+      
+      .conheader {
+        color: aliceblue;
+        font-size: 32px;
+        font-weight: bold;
+        margin: 10px 0;
+        font-family: 'Extrabold';
+      }
+      
+      .form-block {
+        width: 350px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      
+      .drop-zone {
+        border: 2px dashed #888;
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+        background-color: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(4px);
+        margin-bottom: 10px;
+        width: 305px;
+        cursor: pointer;
+        position: relative;
+      }
+      
+      .drop-zone.dragover {
+        background-color: #f0f8ff;
+        border-color: #333;
+      }
+      
+      .drop-title {
+        color: white;
+        font-weight: bold;
+        margin-bottom: 6px;
+        font-size: 14px;
+        text-align: left;
+      }
+      
+      .consubhead {
+        color: rgba(255, 255, 255, 0.568);
+        font-size: 20px;
+      }
+      
+      .upload-icon {
+        width: 30px;
+        padding: 10px;
+        background-color: rgba(200, 200, 200, 0.1);
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(128, 128, 128, 0.15);
+        display: inline-block;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      
+      .drag {
+        color: hsl(252, 6%, 83%);
+        font-size: 13px;
+        margin-bottom: 15px;
+      }
+      
+      .info-container {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        margin-top: 5px;
+        margin-bottom: 15px;
+      }
+      
+      .info-icon {
+        width: 16px;
+        height: 16px;
+        margin-right: 8px;
+      }
+      
+      .info-words {
+        color: rgba(255, 255, 255, 0.568);
+        font-size: 10px;
+        margin: 0;
+        line-height: 1.4;
+      }
+      
+      .form-block {
+        max-width: 350px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 10px;
+      }
+      
+      .file-input {
+        width: 350px;
+        padding: 8px;
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.568);
+        border-radius: 6px;
+        color: rgba(255, 255, 255, 0.568);
+      }
+      
+      .input-wrapper {
+        margin-bottom: 0px;
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+      }
+      
+      .label {
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 6px;
+      }
+      
+      .text-input {
+        width: 350px;
+        padding: 8px;
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.568);
+        border-radius: 6px;
+        color: rgba(255, 255, 255, 0.568);
+        outline: none;
+      }
+      
+      .submit {
+        background-color: hsl(7, 88%, 67%);
+        border: none;
+        color: hsl(248, 70%, 10%);
+        padding: 10px 20px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        margin-top: -2px;
+        cursor: pointer;
+        border-radius: 6px;
+        align-items: center;
+        width: 370px;
+      }
+      
+      /* Upload button for all devices */
+      .upload-btn {
+        background-color: rgba(128, 128, 128, 0.5);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        margin-top: 10px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background-color 0.3s;
+      }
+      
+      .upload-btn:hover {
+        background-color: rgba(128, 128, 128, 0.7);
+      }
+      
+      /* Preview image styling */
+      .preview-container {
+        display: none;
+        margin-top: 15px;
+      }
+      
+      .preview-image {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid white;
+      }
+      
+      .change-photo {
+        display: block;
+        color: #e6641e;
+        font-size: 12px;
+        margin-top: 5px;
+        cursor: pointer;
+      }
+      
+      /* ===== RESPONSIVE STYLES (Mobile Only) ===== */
+      /* These styles only apply to screens 768px and below */
+      @media screen and (max-width: 768px) {
+        body {
+          background-size: 500px, 120px, 350px, auto, cover;
+          background-position: -100px calc(100% + 350px), 80% center, right 1px top 30px, top left, center;
+        }
+        
+        .header {
+          padding: 25px 20px;
+        }
+        
+        .icon {
+          width: 110px;
+        }
+        
+        .container {
+          padding: 15px 20px;
+        }
+        
+        .conheader {
+          font-size: 28px;
+        }
+        
+        .consubhead {
+          font-size: 18px;
+        }
+        
+        .form-block {
+          width: 100%;
+          max-width: 400px;
+        }
+        
+        .drop-zone {
+          width: 100%;
+          padding: 25px;
+          margin: 0 auto 10px;
+          box-sizing: border-box;
+        }
+        
+        .info-container {
+          justify-content: center;
+          width: 100%;
+        }
+        
+        .input-group {
+          margin-top: 10px;
+          gap: 18px;
+          width: 100%;
+        }
+        
+        .text-input, .file-input, .submit {
+          width: 100%;
+          box-sizing: border-box;
+        }
+        
+        .upload-btn {
+          padding: 10px 18px;
+          font-size: 15px;
+        }
+        
+        .drag {
+          margin-bottom: 10px;
+        }
+      }
+      
+      @media screen and (max-width: 480px) {
+        body {
+          background-size: 400px, 100px, 280px, auto, cover;
+          background-position: -120px calc(100% + 280px), 85% center, right 1px top 20px, top left, center;
+        }
+        
+        .header {
+          padding: 20px 15px;
+        }
+        
+        .icon {
+          width: 100px;
+        }
+        
+        .container {
+          padding: 10px 15px;
+        }
+        
+        .conheader {
+          font-size: 24px;
+          margin: 8px 0;
+        }
+        
+        .consubhead {
+          font-size: 16px;
+        }
+        
+        .drop-title {
+          text-align: center;
+          font-size: 13px;
+        }
+        
+        .upload-icon {
+          width: 28px;
+          padding: 8px;
+        }
+        
+        .drag {
+          font-size: 12px;
+        }
+        
+        .label {
+          font-size: 18px;
+        }
+        
+        .text-input {
+          padding: 10px;
+          font-size: 15px;
+        }
+        
+        .submit {
+          padding: 12px;
+          font-size: 15px;
+        }
+        
+        .info-words {
+          font-size: 10px;
+        }
+        
+        .input-group {
+          margin-top: 15px;
+        }
+      }
+      
+      @media screen and (max-width: 360px) {
+        .conheader {
+          font-size: 22px;
+        }
+        
+        .drop-zone {
+          padding: 20px 15px;
+        }
+        
+        .upload-icon {
+          width: 26px;
+        }
+        
+        .info-words {
+          font-size: 9px;
+        }
+        
+        .input-group {
+          margin-top: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body> 
+    <div class="header">
+      <img src="logo/logo-full.svg" alt="Site Logo" class="icon">
+    </div>
+    
+    <div class="container">
+      <h2 class="conheader">Your Journey to Coding Conf</h2>
+      <h2 class="conheader">2025 Starts Here!</h2>
+      <p class="consubhead">Secure your spot at next year's coding conference.</p>
+      
+      <form class="form-block" id="ticketForm">
+        <p class="drop-title">Upload Avatar</p>
+        
+        <div class="drop-zone" id="dropZone">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png" hidden class="file-input">
+          <img src="icon/icon-upload.svg" class="upload-icon">
+          <p class="drag">Drag and drop or click to upload</p>
+          <button type="button" class="upload-btn">Select from Gallery</button>
+        </div>
+        
+        <div class="preview-container" id="previewContainer">
+          <img id="previewImage" class="preview-image" src="" alt="Preview">
+          <span class="change-photo" id="changePhoto">Change photo</span>
+        </div>
+        
+        <div class="info-container">
+          <img src="icon/icon-info.svg" class="info-icon">
+          <p class="info-words">Upload your photo (JPG or PNG, max size: 500KB)</p>
+        </div>
+        
+        <div class="input-group">
+          <div class="input-wrapper">
+            <label for="name" class="label">Full Name</label>
+            <input type="text" id="name" name="name" class="text-input" required>
+          </div>
+          
+          <div class="input-wrapper">
+            <label for="email" class="label">Email</label>
+            <input type="email" id="email" name="email" class="text-input" placeholder="example@email.com" required>
+          </div>
+          
+          <div class="input-wrapper">
+            <label for="username" class="label">GitHub Username</label>
+            <input type="text" id="username" name="username" class="text-input" placeholder="@yourusername" required>
+          </div>
+          
+          <button type="submit" class="submit">Generate My Ticket</button>
+        </div>
+      </form>
+    </div>
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const uploadBtn = document.querySelector('.upload-btn');
+        const previewContainer = document.getElementById('previewContainer');
+        const previewImage = document.getElementById('previewImage');
+        const changePhoto = document.getElementById('changePhoto');
+        const form = document.getElementById('ticketForm');
+        
+        // Click on drop zone to open file dialog
+        dropZone.addEventListener('click', function(e) {
+          // Don't trigger if clicking on the upload button
+          if (!e.target.classList.contains('upload-btn')) {
+            fileInput.click();
+          }
+        });
+        
+        // Upload button
+        if (uploadBtn) {
+          uploadBtn.addEventListener('click', function(e) {
+            e.stopPropagation(); // Prevent triggering the dropZone click event
+            fileInput.click();
+          });
+        }
+        
+        // Change photo link
+        changePhoto.addEventListener('click', function() {
+          fileInput.click();
+        });
+        
+        // Handle file selection
+        fileInput.addEventListener('change', function() {
+          if (this.files && this.files[0]) {
+            const file = this.files[0];
+            
+            // Check file size (500KB max)
+            if (file.size > 500 * 1024) {
+              alert('File size exceeds 500KB. Please choose a smaller file.');
+              this.value = ''; // Reset input
+              return;
+            }
+            
+            // Check file type
+            if (!file.type.match('image/jpeg') && !file.type.match('image/png')) {
+              alert('Please select a JPG or PNG image.');
+              this.value = ''; // Reset input
+              return;
+            }
+            
+            // Preview image
+            const reader = new FileReader();
+            reader.onload = function(e) {
+              previewImage.src = e.target.result;
+              previewContainer.style.display = 'block';
+              
+              // Hide the drop zone text after selection
+              document.querySelector('.drag').style.display = 'none';
+              document.querySelector('.upload-icon').style.display = 'none';
+              uploadBtn.style.display = 'none';
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+        
+        // Drag and drop functionality for desktop
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+          dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+        
+        function preventDefaults(e) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+        
+        ['dragenter', 'dragover'].forEach(eventName => {
+          dropZone.addEventListener(eventName, highlight, false);
+        });
+        
+        ['dragleave', 'drop'].forEach(eventName => {
+          dropZone.addEventListener(eventName, unhighlight, false);
+        });
+        
+        function highlight() {
+          dropZone.classList.add('dragover');
+        }
+        
+        function unhighlight() {
+          dropZone.classList.remove('dragover');
+        }
+        
+        dropZone.addEventListener('drop', handleDrop, false);
+        
+        function handleDrop(e) {
+          const dt = e.dataTransfer;
+          const files = dt.files;
+          
+          if (files.length) {
+            fileInput.files = files;
+            const event = new Event('change');
+            fileInput.dispatchEvent(event);
+          }
+        }
+        
+        // Form submission
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          // Basic validation
+          const name = document.getElementById('name').value;
+          const email = document.getElementById('email').value;
+          const username = document.getElementById('username').value;
+          const avatarFile = fileInput.files[0];
+          
+          if (!name || !email || !username) {
+            alert('Please fill in all fields');
+            return;
+          }
+          
+          if (!avatarFile) {
+            alert('Please upload an avatar image');
+            return;
+          }
+          
+          // Store data and redirect
+          const userData = {
+            name: name,
+            email: email,
+            username: username,
+            avatar: avatarFile ? URL.createObjectURL(avatarFile) : ''
+          };
+          
+          localStorage.setItem('userData', JSON.stringify(userData));
+          window.location.href = 'ticket.html';
+        });
+      });
+    </script>
+  </body>
+</html>

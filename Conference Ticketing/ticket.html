@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Ticket</title>
+  <style>
+    body {
+      position: relative;
+      margin: 0;
+      height: 100vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background-image: 
+        url("image/pattern-squiggly-line-bottom-desktop.svg"),
+        url("image/pattern-circle.svg"),
+        url("image/pattern-squiggly-line-top.svg"),
+        url("image/pattern-lines.svg"),
+        url("image/background-desktop.png");
+      background-size: 750px, 150px, 500px, auto, cover;
+      background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+      background-position: -100px calc(100% + 450px), 70% center, right 1px top 50px, top left, center;
+    }
+        
+    .header {
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 35px;
+      color: white;
+      font-family: sans-serif;
+      font-size: 24px;
+      z-index: 1000;
+    }
+
+    .congrats {
+      font-size: 24px;
+      font-weight: bold;
+      color: #e6641e;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 3px solid #fff;
+    }
+
+    .email-info {
+      font-size: 18px;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .ticket-container {
+      margin-top: -30px;
+      text-align: center;
+      color: white;
+      padding: 20px 50px;
+      font-family: 'regular';
+      padding-top: 0.2px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    
+    .ticket-info {
+      background-image: url("image/pattern-ticket.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      width: 400px;
+      height: 200px;
+      position: relative;
+      display: flex;
+    }
+    
+    .ticket-info .icon {
+      position: absolute;
+      top: 30px;
+      left: 20px;
+      width: 170px;
+      height: auto;
+    }
+    
+    .ticket-info .date {
+      margin-top: 70px;
+      color: white;
+      text-align: center;
+      padding-left: 60px;
+      font-size: 12px;
+    }
+    
+    .ticket-info .avatar {
+      position: absolute;
+      bottom: 15px;
+      left: 20px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+      margin: 0;
+    }
+    
+    .avatar-name {
+      position: absolute;
+      bottom: 15px;
+      left: 90px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: left;
+      width: 200px;
+    }
+    
+    .avatar-username {
+      position: absolute;
+      top: 155px;
+      bottom: 5px;
+      left: 30px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      text-align: center;
+      width: 200px;
+    }
+
+    /* ===== RESPONSIVE STYLES ===== */
+    
+    /* Tablet view */
+    @media screen and (max-width: 1024px) {
+      .ticket-container {
+        padding: 20px 30px;
+      }
+      
+      .ticket-info {
+        width: 380px;
+      }
+    }
+    
+    /* Mobile view */
+    @media screen and (max-width: 768px) {
+      body {
+        background-size: 500px, 120px, 350px, auto, cover;
+        background-position: -100px calc(100% + 350px), 80% center, right 1px top 30px, top left, center;
+      }
+      
+      .header {
+        padding: 25px 20px;
+      }
+      
+      .header .icon {
+        width: 110px;
+      }
+      
+      .ticket-container {
+        padding: 15px 20px;
+        margin-top: -10px;
+      }
+      
+      .congrats {
+        font-size: 20px;
+        margin-bottom: 15px;
+      }
+      
+      .congrats h1 {
+        font-size: 24px;
+        margin-bottom: 5px;
+      }
+      
+      .congrats h2 {
+        font-size: 20px;
+        margin-top: 0;
+      }
+      
+      .email-info {
+        font-size: 16px;
+        margin-bottom: 25px;
+      }
+      
+      .ticket-info {
+        width: 100%;
+        max-width: 350px;
+        height: 180px;
+      }
+      
+      .ticket-info .icon {
+        width: 140px;
+        top: 25px;
+        left: 15px;
+      }
+      
+      .ticket-info .date {
+        margin-top: 60px;
+        padding-left: 50px;
+        font-size: 11px;
+      }
+      
+      .ticket-info .avatar {
+        width: 50px;
+        height: 50px;
+        bottom: 12px;
+        left: 15px;
+      }
+      
+      .avatar-name {
+        left: 75px;
+        font-size: 14px;
+        bottom: 25px;
+      }
+      
+      .avatar-username {
+        top: 140px;
+        left: 25px;
+        font-size: 14px;
+      }
+    }
+    
+    /* Small mobile view */
+    @media screen and (max-width: 480px) {
+      body {
+        background-size: 400px, 100px, 280px, auto, cover;
+        background-position: -120px calc(100% + 280px), 85% center, right 1px top 20px, top left, center;
+      }
+      
+      .header {
+        padding: 20px 15px;
+      }
+      
+      .header .icon {
+        width: 100px;
+      }
+      
+      .ticket-container {
+        padding: 10px 15px;
+        margin-top: 0;
+      }
+      
+      .congrats {
+        font-size: 18px;
+        margin-bottom: 12px;
+      }
+      
+      .congrats h1 {
+        font-size: 22px;
+      }
+      
+      .congrats h2 {
+        font-size: 18px;
+      }
+      
+      .email-info {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+      
+      .ticket-info {
+        max-width: 320px;
+        height: 160px;
+      }
+      
+      .ticket-info .icon {
+        width: 120px;
+        top: 20px;
+        left: 12px;
+      }
+      
+      .ticket-info .date {
+        margin-top: 50px;
+        padding-left: 40px;
+        font-size: 10px;
+      }
+      
+      .ticket-info .avatar {
+        width: 45px;
+        height: 45px;
+        bottom: 10px;
+        left: 12px;
+      }
+      
+      .avatar-name {
+        left: 65px;
+        font-size: 13px;
+        bottom: 22px;
+        width: 180px;
+      }
+      
+      .avatar-username {
+        top: 125px;
+        left: 20px;
+        font-size: 13px;
+        width: 180px;
+      }
+    }
+    
+    /* Extra small mobile view */
+    @media screen and (max-width: 360px) {
+      .congrats h1 {
+        font-size: 20px;
+      }
+      
+      .congrats h2 {
+        font-size: 16px;
+      }
+      
+      .email-info {
+        font-size: 13px;
+      }
+      
+      .ticket-info {
+        max-width: 280px;
+        height: 140px;
+      }
+      
+      .ticket-info .icon {
+        width: 100px;
+        top: 18px;
+        left: 10px;
+      }
+      
+      .ticket-info .date {
+        margin-top: 45px;
+        padding-left: 35px;
+        font-size: 9px;
+      }
+      
+      .ticket-info .avatar {
+        width: 40px;
+        height: 40px;
+        bottom: 8px;
+        left: 10px;
+      }
+      
+      .avatar-name {
+        left: 58px;
+        font-size: 12px;
+        bottom: 20px;
+        width: 160px;
+      }
+      
+      .avatar-username {
+        top: 110px;
+        left: 15px;
+        font-size: 12px;
+        width: 160px;
+      }
+    }
+    
+    /* Prevent horizontal scrolling */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    
+    /* Box sizing for all elements */
+    * {
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="logo/logo-full.svg" alt="Site Logo" class="icon">
+  </div>
+
+  <div class="ticket-container">
+    <div class="congrats" id="congrats-text">
+      <h1>🎉 Congrats, [Name]</h1>
+      <h2>Your Ticket is ready.</h2>
+    </div>
+    <div class="email-info" id="email-text">
+      <p>We've emailed your ticket to <br>
+        [Email] and will send updates in the run up to the event.</p>
+    </div>
+    <div class="ticket-info">
+      <img src="logo/logo-full.svg" alt="Site Logo" class="icon">
+      <p class="date">Jan 31, 2025  /  Austin, Tx</p>
+      
+      <div class="avatar-container">
+        <img id="avatar" class="avatar" src="" alt="User Avatar"/>
+      </div>
+      <p class="avatar-name" id="avatar-name">[Name]</p>
+      <p class="avatar-username" id="avatar-username">@[UserName]</p>
+    </div>
+  </div>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('userData'));
+    if (data) {
+      document.getElementById('congrats-text').innerHTML = `
+        <h1>🎉 Congrats, ${data.name}</h1>
+        <h2>Your Ticket is ready.</h2>
+      `;
+      
+      if (data.avatar) {
+        document.getElementById('avatar').src = data.avatar;
+      }
+
+      document.getElementById('email-text').innerHTML = `
+        <p>We've emailed your ticket to <br><strong>${data.email}</strong> and will send updates in the run up to the event.</p>
+      `;
+      
+      document.getElementById('avatar-name').textContent = data.name;
+      document.getElementById('avatar-username').textContent = `@${data.username}`;
+    } else {
+      document.querySelector('.ticket-container').innerHTML = `
+        <p style="color:white;">No ticket data found. Please go back and register.</p>
+      `;
+    }
+  </script>
+</body>
+</html>
